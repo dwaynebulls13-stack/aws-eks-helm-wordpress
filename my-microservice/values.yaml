@@ -1,0 +1,116 @@
+# ==========================================
+# AWS EKS WordPress Microservice
+# Helm Chart Configuration
+# ==========================================
+
+# Application replica count
+replicaCount: 1
+
+# WordPress container image
+image:
+  repository: wordpress
+  pullPolicy: IfNotPresent
+  tag: "6.9-apache"
+
+# Private registry secret references
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+# Kubernetes service account
+# Disable automatic API token mounting
+# to follow the principle of least privilege.
+serviceAccount:
+  create: true
+  automount: false
+  annotations: {}
+  name: ""
+
+# Pod metadata
+podAnnotations: {}
+podLabels: {}
+
+# Security context
+podSecurityContext: {}
+securityContext: {}
+
+# Kubernetes network service
+service:
+  type: LoadBalancer
+  port: 80
+
+# Optional ingress configuration
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+# Optional Gateway API configuration
+httpRoute:
+  enabled: false
+  annotations: {}
+  parentRefs:
+    - name: gateway
+      sectionName: http
+  hostnames:
+    - chart-example.local
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /headers
+
+# Container resource management
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 300m
+    memory: 256Mi
+
+# Container health monitoring
+livenessProbe:
+  httpGet:
+    path: /
+    port: http
+
+readinessProbe:
+  httpGet:
+    path: /
+    port: http
+
+# Horizontal Pod Autoscaling
+# Disabled for this single-replica lab
+# using ReadWriteOnce EBS storage.
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 1
+  targetCPUUtilizationPercentage: 80
+
+# Persistent storage using AWS EBS gp3
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClass: "gp3"
+  accessModes:
+    - ReadWriteOnce
+
+# Optional additional storage configuration
+volumes: []
+volumeMounts: []
+
+# Kubernetes scheduling configuration
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

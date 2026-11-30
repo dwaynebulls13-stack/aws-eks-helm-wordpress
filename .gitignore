@@ -1,0 +1,84 @@
+# ==========================================
+# AWS EKS Helm WordPress Project
+# Git security and file exclusions
+# ==========================================
+
+# AWS credentials and configuration
+.aws/
+credentials
+credentials.json
+aws-credentials*
+aws_credentials*
+
+# SSH private keys and certificates
+.ssh/
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+
+# Environment variables and sensitive files
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+secrets.yaml
+secrets.yml
+secret.yaml
+secret.yml
+*credentials*.yaml
+*credentials*.json
+*password*.txt
+
+# Terraform files and state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Kubernetes configuration
+.kube/
+kubeconfig
+kubeconfig.*
+*kubeconfig*.yaml
+*kubeconfig*.yml
+
+# Helm sensitive values and generated packages
+values-secret*.yaml
+values-secrets*.yaml
+values-private*.yaml
+values-local*.yaml
+*.dec
+*.tgz
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.zip
+
+# Visual Studio Code and IDE files
+.vscode/
+.idea/
+
+# Windows and operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,17 @@
+apiVersion: v2
+name: my-microservice
+description: WordPress deployment on Amazon EKS using Helm, Kubernetes, and encrypted AWS EBS gp3 persistent storage.
+type: application
+version: 0.2.0
+appVersion: "6.9"
+
+keywords:
+  - aws
+  - eks
+  - kubernetes
+  - helm
+  - wordpress
+  - docker
+  - ebs
+  - cloud-engineering
+  - devops
